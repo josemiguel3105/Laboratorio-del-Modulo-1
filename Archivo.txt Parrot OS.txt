@@ -1,0 +1,79 @@
+Practica 2: Configuración de parámetros de red.
+
+Configure los parámetros de red utilizando DHCP e IP estática a través de la terminal.
+
+DHCP (automático)
+  sudo su
+  sudo dhclient enp0s3
+  ip a show enp0s3
+  ping -c 4 10.0.0.1
+  ping -c 4 8.8.8.8
+  ping -c 4 google.com
+  bash
+
+IP estática (manual)
+ sudo ip addr add 192.168.1.100/24 dev enp0s3 sudo ip route add default via 10.0.0.1 dev enp0s3
+ ip route show
+ ip a show enp0s3
+ ip route show
+ ping -c 4 10.0.0.1
+ ping -c 4 8.8.8.8 - 
+ ping -c 4 google.com
+ bash
+
+Para configurar DNS:
+ sudo bash -c 'echo -e "nameserver 8.8.8.8\nnameserver 8.8.4.4" > /etc/resolv.conf'
+ cat /etc/resolv.conf
+ bash
+
+
+Practica 3: Gestión de Usuario y grupos.
+
+Cree un usuario con su nombre y agréguelo al grupo "sudoers" para que tenga permisos de administración
+
+ sudo adduser jose
+ sudo usermod -aG sudo jose
+ groups jose
+ bash
+
+Cree un grupo llamado guest, cree un usuario y agréguelo al grupo creado anteriormente
+ sudo groupadd guest
+ sudo adduser usuario1
+ bash
+ sudo usermod -aG guest usuario1
+ groups usuario1
+ bash
+
+Elimine el usuario y el grupo previamente creado
+ sudo deluser --remove-home usuario1
+ sudo groupdel guest
+ getent passwd | grep usuario1
+ bash
+
+
+Practica 4: Gestión de Permisos de archivos.
+
+Cree una carpeta llamada materia, dentro cree un archivo llamado estudiante.txt y edítelo utilizando "vi", agregue su nombre y matrícula.
+ mkdir materia
+ cd materia
+ vi estudiante.txt
+ i → INSERT
+ cat estudiante.txt
+ bash
+
+Modifique los permisos para que solo el usuario propietario del archivo pueda tener control total.
+ ls -l estudiante.txt
+ chmod 700 estudiante.txt
+ ls -l estudiante.txt
+ bash
+
+Cree una nueva carpeta llamada materia2 y cree una copia del archivo estudiante.txt dentro de ella
+ mkdir materia2
+ cp estudiante.txt materia2/
+ ls materia2
+
+Elimine la carpeta materia junto con el archivo estudiante.txt
+ rm -r /home/user/materia
+ ls -l /home/user/
+ rm /home/user/estudiante.txt
+ ls -l /home/user/
